@@ -1,0 +1,6 @@
+{
+  "name": "Cabzone - All-in-One Ride",
+  "description": "Pan-India multi-ride aggregator comparing ONDC, Uber, Ola, Rapido, and InDrive with low-to-high fare sorting, instant bargaining, and zero-retention privacy.",
+  "requestFramePermissions": ["geolocation", "microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

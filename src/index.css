@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #f1f5f9;
+    background-color: #080d19;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #080d19;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8ce80e;
+}
+
+/* Leaflet map style enhancements */
+.leaflet-container {
+  background: #080d19 !important;
+  font-family: inherit;
+}
+.leaflet-pane {
+  z-index: 10 !important;
+}
+.leaflet-top, .leaflet-bottom {
+  z-index: 20 !important;
+}
+.leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  background-color: #0f172a !important;
+  color: #8ce80e !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #1e293b !important;
+  color: #facc15 !important;
+}
+
+/* Animated routing polyline dashes */
+@keyframes routeDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-animated-dash {
+  animation: routeDash 1s linear infinite;
+}
+
+/* 🏍️ 4.5s Left-to-Right Bike Flow Animation on Input Focus */
+@keyframes bikeFlowLtoR {
+  0% {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100% + 120px));
+    opacity: 0;
+  }
+}
+
+.animate-bike-flow {
+  animation: bikeFlowLtoR 4.5s linear infinite;
+}
+
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-wheel-spin {
+  animation: wheelSpin 0.35s linear infinite;
+  transform-origin: center;
+}
+
+/* Road asphalt moving dashes */
+@keyframes roadDashes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -40px 0;
+  }
+}
+
+.animate-road-strip {
+  background-image: repeating-linear-gradient(
+    to right,
+    #8ce80e 0,
+    #8ce80e 16px,
+    transparent 16px,
+    transparent 32px
+  );
+  background-size: 32px 2px;
+  animation: roadDashes 0.5s linear infinite;
+}
+
+/* Gentle floating motion for Cabzone Saarthi assistant */
+@keyframes saarthiFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-saarthi-float {
+  animation: saarthiFloat 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-saarthi-float,
+  .animate-bike-flow,
+  .animate-wheel-spin,
+  .animate-road-strip {
+    animation: none !important;
+  }
+}

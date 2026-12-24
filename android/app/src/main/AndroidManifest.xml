@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.cabzone.rider">
+
+    <!-- ============================================================= -->
+    <!-- 1. LOCATION PERMISSIONS (करंट लोकेशन व मैप ट्रैकिंग के लिए)      -->
+    <!-- ============================================================= -->
+    <!-- हाई-एक्यूरेसी GPS लोकेशन (सटीक पिकअप पॉइंट व आस-पास की कैब ढूंढने के लिए) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- नेटवर्क/वाईफाई आधारित लोकेशन (कम बैटरी व तेज़ रिस्पॉन्स के लिए) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    
+    <!-- (वैकल्पिक) बैकग्राउंड में राइड चलने पर लोकेशन ट्रैकिंग (Android 10+) -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- ============================================================= -->
+    <!-- 2. STORAGE & GALLERY PERMISSIONS (गैलरी से फोटो लगाने के लिए)   -->
+    <!-- ============================================================= -->
+    <!-- Android 13+ (API 33+) में फोटो व मीडिया गैलरी एक्सेस करने के लिए -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    
+    <!-- Android 12 और उससे पुराने डिवाइसेस में स्टोरेज पढ़ने के लिए -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+        
+    <!-- Android 9 और उससे पुराने डिवाइसेस में कैश सेव करने के लिए -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"
+        tools:ignore="ScopedStorage" />
+
+    <!-- ============================================================= -->
+    <!-- 3. CAMERA PERMISSION (कैमरे से लाइव प्रोफ़ाइल सेल्फी खींचने हेतु)  -->
+    <!-- ============================================================= -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <!-- ============================================================= -->
+    <!-- 4. MICROPHONE PERMISSION (Cabzone सारथी वॉइस AI असिस्टेंट हेतु)  -->
+    <!-- ============================================================= -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <!-- ============================================================= -->
+    <!-- 5. NOTIFICATION PERMISSION (ओटीपी, राइड व ड्राइवर अलर्ट हेतु)    -->
+    <!-- ============================================================= -->
+    <!-- Android 13+ (API 33+) में पुश नोटिफिकेशन दिखाने के लिए जरूरी -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- ============================================================= -->
+    <!-- 6. NETWORK & CONNECTIVITY (इंटरनेट व ऑनलाइन बुकिंग हेतु)        -->
+    <!-- ============================================================= -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- ============================================================= -->
+    <!-- 7. SOS CALLING & HAPTICS (इमरजेंसी 112 कॉल व वाइब्रेशन हेतु)     -->
+    <!-- ============================================================= -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- ============================================================= -->
+    <!-- APPLICATION DEFINITION                                        -->
+    <!-- ============================================================= -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Cabzone"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Cabzone"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- App Links & Deep Linking for cabzone.app -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="cabzone.app" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
